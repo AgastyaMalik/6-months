@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Our 6 Month Journey ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!--
+    ============================================================
+    OUR 6 MONTH JOURNEY — Anniversary Game
+    ============================================================
+    HOW TO CUSTOMIZE:
+      1. Replace placeholder images → search for "PHOTO:" comments
+      2. Replace messages/dialogue → search for "MESSAGE:" comments
+      3. Add your own easter eggs → search for "EASTER EGG:" comments
+      4. Add background music → search for "MUSIC:" comment in script.js
+    ============================================================
+  -->
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════
+       AUDIO (Background Music)
+       MUSIC: Uncomment the <audio> tag below and set src to your song file.
+       Suggested songs:
+         • "Can't Help Falling in Love" — Elvis Presley (lo-fi cover)
+         • "Lover" — Taylor Swift (acoustic)
+         • "Bloom" — The Paper Kites
+         • Any lo-fi playlist track from Lofi Girl on YouTube
+       ══════════════════════════════════════════════════════════ -->
+  
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+  
+
+  <!-- ══════════════════════════════════════════════════════════
+       GLOBAL STAR CANVAS (background layer)
+       ══════════════════════════════════════════════════════════ -->
+  <canvas id="starCanvas"></canvas>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SCREEN: LOADING
+       ══════════════════════════════════════════════════════════ -->
+  <div id="screen-loading" class="screen active">
+    <div class="loading-inner">
+      <div class="loading-heart">💖</div>
+      <p class="loading-text">Loading our universe…</p>
+      <div class="loading-bar"><div class="loading-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SCREEN: MAIN MENU
+       ══════════════════════════════════════════════════════════ -->
+  <div id="screen-menu" class="screen">
+    <div class="menu-inner">
+      <div class="menu-emoji">🚀</div>
+
+      <!-- MESSAGE-->
+      <p class="menu-subtitle">A love story across the stars</p>
+      <h1 class="menu-title">Our 6 Month<br/>Journey <span class="heart-pulse">❤️</span></h1>
+
+      <!-- MESSAGE: Personalize the couple names here -->
+      <p class="menu-names">[ You & Me — 6 Months of Magic ]</p>
+
+      <button class="btn-primary" id="btnStart">✨ Begin Our Journey</button>
+      <button class="btn-secondary" id="btnContinue" style="display:none">🌟 Continue Journey</button>
+
+      <p class="menu-hint">Collect all ⭐ stars to unlock a secret…</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SCREEN: GALAXY MAP (planet selection)
+       ══════════════════════════════════════════════════════════ -->
+  <div id="screen-map" class="screen">
+    <div class="map-header">
+      <button class="btn-back" id="btnMapBack">← Menu</button>
+      <h2 class="map-title">🗺️ Our Galaxy</h2>
+      <div class="star-counter">⭐ <span id="starCount">0</span>/5</div>
+    </div>
+
+    <div class="galaxy-container">
+
+      <!-- Planet 1 -->
+      <div class="planet-node" id="planet-1" data-planet="1" style="top:20%;left:18%">
+        <div class="planet-orb p1">🌸</div>
+        <div class="planet-label">First Meeting</div>
+        <div class="planet-status" id="status-1"></div>
+      </div>
+
+      <!-- Planet 2 -->
+      <div class="planet-node" id="planet-2" data-planet="2" style="top:15%;left:62%">
+        <div class="planet-orb p2">💜</div>
+        <div class="planet-label">Favourite Memories</div>
+        <div class="planet-status" id="status-2"></div>
+      </div>
+
+      <!-- Planet 3 -->
+      <div class="planet-node" id="planet-3" data-planet="3" style="top:58%;left:28%">
+        <div class="planet-orb p3">📡</div>
+        <div class="planet-label">Across The Distance</div>
+        <div class="planet-status" id="status-3"></div>
+      </div>
+
+      <!-- Planet 4 -->
+      <div class="planet-node" id="planet-4" data-planet="4" style="top:55%;left:68%">
+        <div class="planet-orb p4">🌙</div>
+        <div class="planet-label">Future Dreams</div>
+        <div class="planet-status" id="status-4"></div>
+      </div>
+
+      <!-- Secret Planet (hidden until all stars collected) -->
+      <div class="planet-node planet-secret locked" id="planet-secret" data-planet="secret" style="top:38%;left:43%">
+        <div class="planet-orb p-secret">🔒</div>
+        <div class="planet-label">??? Secret Planet</div>
+        <div class="planet-status" id="status-secret"></div>
+      </div>
+
+      <!-- Orbit lines (decorative) -->
+      <svg class="orbit-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M20,22 Q42,38 62,17" stroke="rgba(255,182,193,0.25)" stroke-width="0.4" fill="none" stroke-dasharray="2,2"/>
+        <path d="M20,22 Q24,40 30,60" stroke="rgba(255,182,193,0.25)" stroke-width="0.4" fill="none" stroke-dasharray="2,2"/>
+        <path d="M30,60 Q50,65 70,57" stroke="rgba(255,182,193,0.25)" stroke-width="0.4" fill="none" stroke-dasharray="2,2"/>
+        <path d="M62,17 Q66,36 70,57" stroke="rgba(255,182,193,0.25)" stroke-width="0.4" fill="none" stroke-dasharray="2,2"/>
+        <path d="M45,40 L30,60 M45,40 L70,57 M45,40 L20,22 M45,40 L62,17" stroke="rgba(255,215,0,0.15)" stroke-width="0.3" fill="none"/>
+      </svg>
+    </div>
+
+    <p class="map-hint" id="mapHint">🚀 Tap a planet to explore it!</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SCREEN: PLANET EXPLORER (game view)
+       ══════════════════════════════════════════════════════════ -->
+  <div id="screen-planet" class="screen">
+    <div class="planet-ui-header">
+      <button class="btn-back" id="btnPlanetBack">← Map</button>
+      <h2 class="planet-ui-title" id="planetTitle">Planet</h2>
+      <div class="star-counter">⭐ <span id="starCountPlanet">0</span>/5</div>
+    </div>
+
+    <!-- Game world canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Touch / Mobile controls -->
+    <div class="mobile-controls" id="mobileControls">
+      <div class="dpad">
+        <button class="dpad-btn dpad-up" data-dir="up">▲</button>
+        <button class="dpad-btn dpad-left" data-dir="left">◄</button>
+        <button class="dpad-btn dpad-center">●</button>
+        <button class="dpad-btn dpad-right" data-dir="right">►</button>
+        <button class="dpad-btn dpad-down" data-dir="down">▼</button>
+      </div>
+      <button class="btn-interact" id="btnInteract">💬 Explore</button>
+    </div>
+
+    <!-- Keyboard hint -->
+    <p class="keyboard-hint" id="keyboardHint">Arrow keys / WASD to move &nbsp;·&nbsp; SPACE or E to interact</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       SCREEN: SECRET PLANET — OUR ARCHIVE
+       ══════════════════════════════════════════════════════════ -->
+  <div id="screen-secret" class="screen">
+    <div class="secret-bg"></div>
+    <div class="confetti-container" id="confettiContainer"></div>
+ 
+    <!-- ── PHASE 1: Opening ───────────────────────────────── -->
+    <div class="archive-phase" id="phase-opening">
+      <div class="opening-stars" id="openingStars"></div>
+      <div class="opening-inner">
+        <div class="opening-symbol">💫</div>
+        <h1 class="opening-title">SECRET PLANET</h1>
+        <p class="opening-label">OUR ARCHIVE</p>
+        <p class="opening-message">You collected every piece of us…<br>now you can see what it all meant.</p>
+        <button class="btn-primary" id="btnEnterArchive">Enter ✨</button>
+      </div>
+    </div>
+ 
+    <!-- ── PHASE 2: Memory Wall ───────────────────────────── -->
+    <div class="archive-phase hidden" id="phase-memories">
+      <div class="memory-wall-header">
+        <p class="memory-wall-eyebrow">💫 Our Archive</p>
+        <h2 class="memory-wall-title">The Memories We Made</h2>
+      </div>
+ 
+      <div class="memory-wall">
+ 
+        <!-- MEMORY CARD 1 -->
+        <!-- PHOTO: Set src to your calls/screen photo or video -->
+        <div class="memory-card" id="mcard-1" data-index="0">
+          <div class="mcard-media">
+            <video  autoplay loop playsinline controls>
+              <source src="screens.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="mcard-body">
+            <div class="mcard-emoji">💌</div>
+            <h3 class="mcard-title">Screens Between Us</h3>
+            <!-- MESSAGE: Edit this caption -->
+            <p class="mcard-msg">"So much of our relationship lived on screens… but somehow it never felt distant when it was you."</p>
+          </div>
+        </div>
+ 
+        <!-- MEMORY CARD 2 -->
+        <!-- PHOTO: Set src to your silly/funny moments photo or video -->
+        <div class="memory-card" id="mcard-2" data-index="1">
+          <div class="mcard-media">
+            <img src="chaos.jpeg" alt="Screens Between Us">
+            
+          </div>
+          <div class="mcard-body">
+            <div class="mcard-emoji">😂</div>
+            <h3 class="mcard-title">The Chaos We Call Love</h3>
+            <!-- MESSAGE: Edit this caption -->
+            <p class="mcard-msg">"We're not normal together. And I wouldn't change a single second of it."</p>
+          </div>
+        </div>
+ 
+        <!-- MEMORY CARD 3 -->
+        <!-- PHOTO: Set src to your calm/soft/late night moments -->
+        <div class="memory-card" id="mcard-3" data-index="2">
+          <div class="mcard-media">
+            <video  autoplay loop playsinline controls>
+              <source src="quiet.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="mcard-body">
+            <div class="mcard-emoji">🌙</div>
+            <h3 class="mcard-title">Always There</h3>
+            <!-- MESSAGE: Edit this caption -->
+            <p class="mcard-msg">"Different places, different days, different schedules... but somehow you've always felt right beside me. That's one of my favourite things about us."</p>
+          </div>
+        </div>
+ 
+      </div><!-- end .memory-wall -->
+ 
+      <button class="btn-primary memory-next-btn" id="btnToCore">Continue 💞</button>
+    </div>
+ 
+    <!-- ── PHASE 3: Final Core ────────────────────────────── -->
+    <div class="archive-phase hidden" id="phase-core">
+      <div class="core-inner">
+        <p class="core-eyebrow">💞 The Centre of Everything</p>
+      
+        <div class="core-photo-wrap" id="corePhotoWrap">
+          <img src="center.jpeg" alt="S" class="core-photo-img">
+        </div>
+      
+        <p class="core-message hidden" id="coreMessage">
+          "You're not just my favourite memory.<br>
+          You're my favourite person in every version of my life."
+        </p>
+      
+        <button class="btn-primary core-btn hidden" id="btnToLetter">
+          Read the letter 💌
+        </button>
+      </div>
+</div>
+ 
+    <!-- ── PHASE 4: Ending + Love Letter ─────────────────── -->
+    <div class="archive-phase hidden" id="phase-letter">
+      <div class="ending-stars" id="endingStars"></div>
+      <div class="letter-wrap">
+        <div class="letter-paper">
+          <div class="letter-header">💌 A Letter For You</div>
+          <div class="letter-body" id="letterBody"></div>
+        </div>
+        <div class="secret-actions hidden" id="secretActions">
+          <button class="btn-primary" id="btnReplay">🔄 Play Again</button>
+          <button class="btn-secondary" id="btnMapFromSecret">🗺️ Back to Map</button>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+  <!-- ══════════════════════════════════════════════════════════
+       OVERLAY: POPUP / DIALOGUE
+       ══════════════════════════════════════════════════════════ -->
+  <div id="popup" class="popup hidden">
+    <div class="popup-inner">
+      <div class="popup-emoji" id="popupEmoji">💖</div>
+      <h3 class="popup-title" id="popupTitle">Title</h3>
+
+      <!-- Photo frame inside popup -->
+      <div class="popup-photo-wrap" id="popupPhotoWrap">
+        <!-- PHOTO: Popup photo frame. Each popup can have its own photo. -->
+        <div class="photo-placeholder popup-photo" id="popupPhoto">
+          <span class="photo-icon">📸</span>
+        </div>
+        <!-- Uncomment to use a real image: -->
+        <!-- <img id="popupPhotoImg" src="" alt="" class="popup-photo-img" /> -->
+      </div>
+
+      <p class="popup-message" id="popupMessage">Message goes here</p>
+      <button class="btn-primary" id="popupClose">Aww 💕</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       OVERLAY: STAR COLLECTED NOTIFICATION
+       ══════════════════════════════════════════════════════════ -->
+  <div id="starToast" class="star-toast hidden">
+    <span>⭐ Hidden Star Found!</span>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       OVERLAY: MUSIC PROMPT
+       ══════════════════════════════════════════════════════════ -->
+  <div id="musicPrompt" class="music-prompt hidden">
+    <p>🎵 Play background music?</p>
+    <button id="btnMusicYes">Yes please!</button>
+    <button id="btnMusicNo">Maybe later</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
