@@ -148,7 +148,7 @@ Boobie 💖`,
           // MESSAGE: Reference your favourite inside joke!
           title: "Favourite Us",
           message: "Sometimes I look through our photos and realise how many moments we've already shared. Every picture tells a story, and every story somehow ends with me smiling",
-          photo: "favouriteus.jpeg",
+          photo: "favouriteusv2.jpeg",
           photoBg: "linear-gradient(135deg, #a18cd1, #fbc2eb)",
         },
         {
